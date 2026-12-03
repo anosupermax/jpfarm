@@ -352,3 +352,81 @@ contactForm?.addEventListener('submit', () => {
         label.textContent = 'Sending';
     }
 });
+
+const teamModal = document.querySelector('[data-team-modal]');
+
+if (teamModal) {
+    const photo = teamModal.querySelector('[data-team-photo]');
+    const name = teamModal.querySelector('[data-team-name]');
+    const position = teamModal.querySelector('[data-team-position]');
+    const biography = teamModal.querySelector('[data-team-bio]');
+    const contacts = teamModal.querySelector('[data-team-contacts]');
+
+    const mailIcon = '<svg class="size-4 shrink-0 text-forest-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>';
+    const phoneIcon = '<svg class="size-4 shrink-0 text-forest-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>';
+    const linkClasses = 'flex items-center gap-3 rounded-xl border border-forest-900/10 bg-cream-50 px-4 py-3 text-sm font-medium text-forest-800 transition hover:border-sun-400';
+
+    const contactRow = (href, icon, label) => {
+        const anchor = document.createElement('a');
+        anchor.href = href;
+        anchor.className = linkClasses;
+        anchor.innerHTML = icon;
+        const text = document.createElement('span');
+        text.className = 'break-all';
+        text.textContent = label;
+        anchor.appendChild(text);
+
+        return anchor;
+    };
+
+    const openTeamModal = (member) => {
+        photo.src = member.photo;
+        photo.alt = member.name || 'JP-Ubuntu team member';
+        name.textContent = member.name || 'JP-Ubuntu Integrated Farms Ltd';
+        position.textContent = member.position || 'Team Member';
+        position.classList.toggle('hidden', !member.position);
+        biography.textContent = member.biography || 'Full profile coming soon.';
+
+        contacts.replaceChildren();
+        (member.emails || []).forEach((email) => {
+            contacts.appendChild(contactRow(`mailto:${email}`, mailIcon, email));
+        });
+        (member.phones || []).forEach((phone) => {
+            contacts.appendChild(contactRow(`tel:${phone}`, phoneIcon, phone));
+        });
+        contacts.classList.toggle('hidden', !contacts.children.length);
+
+        teamModal.classList.remove('hidden');
+        teamModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    };
+
+    const closeTeamModal = () => {
+        teamModal.classList.add('hidden');
+        teamModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        photo.src = '';
+    };
+
+    document.querySelectorAll('[data-team-open]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            openTeamModal(JSON.parse(trigger.dataset.member || '{}'));
+        });
+    });
+
+    teamModal.querySelectorAll('[data-team-close]').forEach((button) => {
+        button.addEventListener('click', closeTeamModal);
+    });
+
+    teamModal.addEventListener('click', (event) => {
+        if (event.target === teamModal) {
+            closeTeamModal();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !teamModal.classList.contains('hidden')) {
+            closeTeamModal();
+        }
+    });
+}

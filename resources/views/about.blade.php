@@ -209,32 +209,11 @@
                 align="center"
             />
 
-            <div class="mt-12 grid gap-5 md:grid-cols-2">
+            <div class="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
                 @foreach ($team as $member)
-                    <article class="reveal {{ $loop->index > 0 ? 'reveal-delay-'.min($loop->index, 3) : '' }} flex gap-5 rounded-[1.75rem] border border-forest-900/8 bg-white p-5 shadow-card sm:gap-6 sm:p-6">
-                        <div class="w-28 shrink-0 self-start overflow-hidden rounded-2xl bg-forest-100 sm:w-36">
-                            <img
-                                src="{{ asset($member['photo']) }}"
-                                alt="Portrait of {{ $member['name'] }}"
-                                loading="lazy"
-                                class="aspect-[4/5] w-full object-cover object-top"
-                            >
-                        </div>
-
-                        <div class="min-w-0">
-                            <span class="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-forest-600">{{ $member['tag'] }}</span>
-                            <h3 class="mt-1.5 font-display text-lg font-semibold leading-tight text-forest-950">{{ $member['name'] }}</h3>
-                            <p class="mt-1 text-[0.65rem] font-medium uppercase tracking-[0.12em] text-forest-600">{{ $member['role'] }}</p>
-                            <p class="mt-3 text-sm leading-6 text-ink-500">{{ $member['bio'] }}</p>
-
-                            <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-ink-500">
-                                <a href="mailto:{{ $member['email'] }}" class="inline-flex items-center gap-1.5 transition hover:text-forest-800">
-                                    <x-icon name="mail" class="size-3.5 text-forest-500" />
-                                    Email
-                                </a>
-                            </div>
-                        </div>
-                    </article>
+                    <div class="reveal {{ $loop->index > 0 ? 'reveal-delay-'.min($loop->index, 3) : '' }}">
+                        <x-team-card :member="$member" />
+                    </div>
                 @endforeach
             </div>
 
@@ -256,4 +235,6 @@
         image="assets/images/sheep-pen.jpg"
         image-alt="White sheep resting in a clean pen"
     />
+
+    <x-team-member-modal />
 </x-layouts.app>

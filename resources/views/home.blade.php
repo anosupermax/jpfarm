@@ -453,4 +453,6 @@
         image="assets/images/cocoa-harvest.jpg"
         image-alt="Farmers sorting freshly harvested cocoa pods"
     />
+
+    <x-team-member-modal />
 </x-layouts.app>

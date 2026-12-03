@@ -322,6 +322,7 @@ class PageController extends Controller
                 'photo' => 'assets/images/team/peter-adamade.jpg',
                 'bio' => 'Founder of JP Hexagon Services Ltd and the vision behind JP-Ubuntu Integrated Farms. A trained Computational Engineer and Petroleum Engineer, he leads the group with a belief in progressive synergies and service to humanity.',
                 'email' => 'adamadepeter@jp-hexagonservicesltd.com.ng',
+                'phones' => ['+2348051394462', '+447551219796'],
                 'tag' => 'Leadership',
             ],
             [
@@ -331,6 +332,7 @@ class PageController extends Controller
                 'photo' => 'assets/images/team/justin-ogah.jpg',
                 'bio' => 'A trained Business Administrator from Ronik Polytechnic, Lagos, and a passionate entrepreneur. He oversees the financial stewardship of the farms, keeping growth disciplined, transparent and built to last.',
                 'email' => 'justinogah@jp-hexagonservicesltd.com.ng',
+                'phones' => ['+2348037709269'],
                 'tag' => 'Finance',
             ],
             [
@@ -340,6 +342,7 @@ class PageController extends Controller
                 'photo' => 'assets/images/team/lukman-bello.jpg',
                 'bio' => 'A trained Science Laboratory Scientist from IBB University of Agriculture, Niger State. A goal-driven team worker and a coordinated, honest personality, he leads day-to-day farm operations with a simple conviction: feeding Africa is possible.',
                 'email' => 'lukmanbello@jp-hexagonservicesltd.com.ng',
+                'phones' => ['09162956760'],
                 'tag' => 'Farm operations',
             ],
             [
@@ -349,6 +352,7 @@ class PageController extends Controller
                 'photo' => 'assets/images/team/emmanuel-adamade.jpg',
                 'bio' => 'Secretary of JP Hexagon Services Ltd and its farms. A law student at the University of Calabar with a keen interest in contract, constitutional and tort law, he keeps the company\'s records and agreements in good order.',
                 'email' => 'adamadeemmanuel@jp-hexagonservicesltd.com.ng',
+                'phones' => ['08109485735', '08086036562'],
                 'tag' => 'Governance',
             ],
         ];
