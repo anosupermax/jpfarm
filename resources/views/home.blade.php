@@ -7,9 +7,61 @@
         ['src' => 'assets/images/goat-herd.jpg', 'alt' => 'A large herd of brown and white goats'],
         ['src' => 'assets/images/rice-paddy.jpg', 'alt' => 'Young rice seedlings in paddy rows'],
     ];
+    $gallerySlides = [
+        ['src' => 'assets/images/hero-yam-farm.jpg', 'alt' => 'Farmers walking between rows of staked yam vines', 'title' => 'In the yam fields', 'category' => 'From the farm'],
+        ['src' => 'assets/images/cocoa-pods-close.jpg', 'alt' => 'Golden cocoa pods clustered on a tree trunk', 'title' => 'Cocoa in season', 'category' => 'Crops'],
+        ['src' => 'assets/images/dairy-goats.jpg', 'alt' => 'Dairy goats in a modern housing unit', 'title' => 'Dairy unit', 'category' => 'Livestock'],
+        ['src' => 'assets/images/rice-golden.jpg', 'alt' => 'Golden rice ready for harvest', 'title' => 'Golden harvest', 'category' => 'Harvest'],
+    ];
 @endphp
 
 <x-layouts.app title="Home">
+    <section class="relative bg-forest-950" data-hero-carousel aria-roledescription="carousel" aria-label="Highlights from our farms">
+        <div class="relative h-[20rem] overflow-hidden sm:h-[27rem] lg:h-[34rem]">
+            <div class="flex h-full transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)]" data-hero-carousel-track>
+                @foreach ($gallerySlides as $index => $slide)
+                    <div class="relative h-full w-full shrink-0" data-hero-carousel-slide role="group" aria-roledescription="slide" aria-label="Image {{ $index + 1 }} of {{ count($gallerySlides) }}">
+                        <img
+                            src="{{ asset($slide['src']) }}"
+                            alt="{{ $slide['alt'] }}"
+                            class="h-full w-full object-cover"
+                            @if ($loop->first) fetchpriority="high" @endif
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/25 to-transparent" aria-hidden="true"></div>
+                        <div class="absolute inset-x-0 bottom-0">
+                            <div class="container-page pb-14 sm:pb-16">
+                                <p class="eyebrow-light">{{ $slide['category'] }}</p>
+                                <p class="mt-3 max-w-2xl font-display text-2xl font-bold leading-tight text-white text-balance sm:text-3xl lg:text-4xl">
+                                    {{ $slide['title'] }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <button type="button" data-hero-carousel-prev aria-label="Previous gallery image" class="absolute left-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-forest-900 shadow-md backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun-400 sm:left-6 sm:size-11">
+                <x-icon name="arrow-right" class="size-4 rotate-180" />
+            </button>
+
+            <button type="button" data-hero-carousel-next aria-label="Next gallery image" class="absolute right-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-forest-900 shadow-md backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun-400 sm:right-6 sm:size-11">
+                <x-icon name="arrow-right" class="size-4" />
+            </button>
+
+            <div class="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5">
+                @foreach ($gallerySlides as $index => $slide)
+                    <button
+                        type="button"
+                        data-hero-carousel-dot="{{ $index }}"
+                        aria-label="Show image {{ $index + 1 }}: {{ $slide['title'] }}"
+                        @if ($loop->first) aria-current="true" @endif
+                        @class(['hero-carousel-dot', 'is-active' => $loop->first])
+                    ></button>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     <section class="relative overflow-hidden bg-cream-50">
         <div class="sun-disc pointer-events-none absolute -right-28 -top-28 size-[26rem] rounded-full opacity-80 sm:size-[34rem]" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -left-40 top-1/3 size-[22rem] rounded-full border-[3rem] border-skyblue-100/70" aria-hidden="true"></div>

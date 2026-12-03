@@ -112,9 +112,7 @@ if (counters.length) {
     }
 }
 
-const heroCarousel = document.querySelector('[data-hero-carousel]');
-
-if (heroCarousel) {
+document.querySelectorAll('[data-hero-carousel]').forEach((heroCarousel) => {
     const track = heroCarousel.querySelector('[data-hero-carousel-track]');
     const slides = Array.from(heroCarousel.querySelectorAll('[data-hero-carousel-slide]'));
     const dots = Array.from(heroCarousel.querySelectorAll('[data-hero-carousel-dot]'));
@@ -220,7 +218,7 @@ if (heroCarousel) {
 
     showSlide(0);
     startCarousel();
-}
+});
 
 const galleryRoot = document.querySelector('[data-gallery-root]');
 const lightbox = document.querySelector('[data-lightbox]');

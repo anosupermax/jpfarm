@@ -1,5 +1,6 @@
 *.log
 .DS_Store
+/jp farm.zip
 .env
 .env.backup
 .env.production
